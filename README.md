@@ -14,6 +14,7 @@ Portafolio de **Miguel Angel Zambrano Peña**, Ingeniero de Software en Bogotá,
 - Diagrama animado de Clean Architecture, Scrum y CI/CD.
 - Proyectos con galería de imágenes y enlaces.
 - Formulario de contacto, WhatsApp y CV descargable.
+- Tema claro, oscuro o del sistema (oscuro por defecto).
 - Diseño responsive, página 404 y respeto por `prefers-reduced-motion`.
 
 ## Tecnologías

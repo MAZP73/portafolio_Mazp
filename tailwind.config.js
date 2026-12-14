@@ -4,8 +4,11 @@ export default {
     theme: {
         extend: {
             colors: {
-                ink: "#0a0a0a",
-                paper: "#ffffff",
+                // Los valores de cada tema están en src/index.css
+                ink: "rgb(var(--ink) / <alpha-value>)",
+                paper: "rgb(var(--paper) / <alpha-value>)",
+                muted: "rgb(var(--muted) / <alpha-value>)",
+                "muted-inverse": "rgb(var(--muted-inverse) / <alpha-value>)",
             },
             fontFamily: {
                 sans: ['"Archivo Variable"', "system-ui", "sans-serif"],

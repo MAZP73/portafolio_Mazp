@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* "ink" es el color del texto y "paper" el del fondo; los grises tienen
+   una versión para el fondo y otra para los bloques invertidos. */
+:root {
+  --ink: 255 255 255;
+  --paper: 10 10 10;
+  --muted: 163 163 163;
+  --muted-inverse: 115 115 115;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --ink: 10 10 10;
+  --paper: 255 255 255;
+  --muted: 115 115 115;
+  --muted-inverse: 163 163 163;
+  color-scheme: light;
+}
+
 body {
   @apply bg-paper font-sans text-ink antialiased;
 }
@@ -90,11 +107,11 @@ body {
   transition: transform 0.25s ease-out, box-shadow 0.25s;
 }
 .tilt:hover {
-  box-shadow: 8px 8px 0 0 #0a0a0a;
+  box-shadow: 8px 8px 0 0 theme(colors.ink);
 }
 
 .modal::backdrop {
-  background: rgb(10 10 10 / 0.75);
+  background: rgb(0 0 0 / 0.8);
   backdrop-filter: blur(4px);
 }
 

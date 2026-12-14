@@ -33,7 +33,7 @@ export default function Projects() {
                 <img src={p.images[0]} alt="" loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-105 ${i === 0 ? "object-cover object-top" : "object-contain"}`} />
               </div>
               <div className="flex flex-1 flex-col justify-end p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">{p.category} · {p.year}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{p.category} · {p.year}</p>
                 <h3 className={`display mt-2 flex items-start justify-between gap-3 leading-none ${i === 0 ? "text-4xl md:text-5xl" : "text-2xl"}`}>
                   {p.title}
                   <ArrowUpRight className="shrink-0 transition group-hover:rotate-45" />

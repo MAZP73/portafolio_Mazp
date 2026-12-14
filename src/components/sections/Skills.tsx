@@ -32,7 +32,7 @@ export default function Skills() {
           ref={box}
           type="button"
           onClick={() => setTyped(done ? 0 : TOTAL)}
-          className="block w-full overflow-hidden rounded-3xl border-2 border-ink bg-ink text-left font-mono text-paper shadow-[10px_10px_0_0_rgba(10,10,10,0.15)]"
+          className="block w-full overflow-hidden rounded-3xl border-2 border-ink bg-ink text-left font-mono text-paper shadow-[10px_10px_0_0_rgb(var(--ink)/0.15)]"
         >
           <span aria-hidden className="flex items-center gap-2 border-b border-paper/15 px-5 py-3">
             <span className="h-3 w-3 rounded-full border border-paper/50" />

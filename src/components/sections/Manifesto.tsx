@@ -26,14 +26,14 @@ export default function Manifesto() {
         <p className="manifesto display text-center text-4xl leading-[1.02] md:text-6xl">
           {words.map((w, i) => (
             <span key={i}>
-              <span className={`word inline-block ${w.marked ? "font-serif font-normal normal-case italic text-neutral-400" : ""}`}>{w.text}</span>{" "}
+              <span className={`word inline-block ${w.marked ? "font-serif font-normal normal-case italic text-muted-inverse" : ""}`}>{w.text}</span>{" "}
             </span>
           ))}
         </p>
         <dl className="mt-20 grid gap-8 border-t border-paper/15 pt-10 md:grid-cols-3">
           {FACTS.map((f) => (
             <div key={f.label} data-reveal>
-              <dt className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-400">{f.label}</dt>
+              <dt className="text-xs font-bold uppercase tracking-[0.25em] text-muted-inverse">{f.label}</dt>
               <dd className="mt-3 text-xl font-bold">{f.value}</dd>
               <dd className="mt-1 text-sm text-paper/60">{f.detail}</dd>
             </div>

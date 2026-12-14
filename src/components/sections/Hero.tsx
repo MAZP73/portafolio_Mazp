@@ -26,7 +26,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <p className="fade mb-4 text-xs font-bold uppercase tracking-[0.3em]">MAZP · {PROFILE.name}</p>
         <h1 className="display text-[19vw] leading-[0.86] lg:text-[8.5rem]">
           <span className="line"><span>Código</span></span>
-          <span className="line"><span className="font-serif font-normal normal-case italic text-neutral-500">que trabaja</span></span>
+          <span className="line"><span className="font-serif font-normal normal-case italic text-muted">que trabaja</span></span>
           <span className="line"><span>por ti</span></span>
         </h1>
         <p className="fade mt-6 inline-block min-h-11 rounded-lg bg-ink px-4 py-2 text-lg font-semibold text-paper">

@@ -27,7 +27,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
       <div className="p-5 md:p-8">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">{project.category} · {project.year}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{project.category} · {project.year}</p>
             <h2 className="display mt-2 text-3xl leading-none md:text-5xl">{project.title}</h2>
           </div>
           <button onClick={onClose} aria-label="Cerrar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink text-paper">

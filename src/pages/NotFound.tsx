@@ -13,7 +13,7 @@ export default function NotFound() {
         </a>
 
         <h1 className="display text-[38vw] leading-[0.8] md:text-[14rem]">404</h1>
-        <p className="font-serif text-4xl italic text-neutral-500 md:text-5xl">página no encontrada</p>
+        <p className="font-serif text-4xl italic text-muted md:text-5xl">página no encontrada</p>
 
         <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-ink bg-ink p-5 text-left font-mono text-sm leading-7 text-paper">
           <p className="break-all font-bold">$ cd {window.location.pathname}</p>

@@ -30,7 +30,7 @@ export default function Contact() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-2">
         <div data-reveal>
           <h2 className="display text-[11.5vw] leading-[0.9] md:text-[5.25rem] lg:text-[min(5.6vw,4.9rem)]">
-            Construyamos <span className="font-serif font-normal normal-case italic text-neutral-400">algo juntos</span>
+            Construyamos <span className="font-serif font-normal normal-case italic text-muted-inverse">algo juntos</span>
           </h2>
           <p className="mt-6 max-w-md text-paper/60">¿Tienes una vacante, un proceso que automatizar o un proyecto? Escríbeme.</p>
           <div className="mt-8 flex gap-4">

@@ -10,7 +10,19 @@
     <meta property="og:title" content="MAZP · Ingeniero de Software" />
     <meta property="og:description" content="RPA, automatización, back-end con Python y front-end con React." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portafolio-mazp.vercel.app/" />
+    <meta property="og:image" content="https://portafolio-mazp.vercel.app/vista-enlace.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portafolio de MAZP, Ingeniero de Software" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" href="/profile.webp" />
+    <script>
+      // Aplica el tema guardado antes de pintar (ver src/lib/theme.ts).
+      var tema = localStorage.getItem("tema");
+      var claro = tema === "light" || (tema === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+      document.documentElement.dataset.theme = claro ? "light" : "dark";
+    </script>
   </head>
   <body>
     <div id="root"></div>

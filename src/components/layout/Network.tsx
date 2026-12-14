@@ -13,22 +13,24 @@ export default function Network() {
     const still = reducedMotion();
     const mouse = { x: -999, y: -999 };
     let w = 0, h = 0, frame = 0;
+    let color = "";
     let nodes: { x: number; y: number; vx: number; vy: number }[] = [];
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(10,10,10,0.35)";
+      ctx.fillStyle = ctx.strokeStyle = color;
       nodes.forEach((n, i) => {
         if (!still) {
           n.x = (n.x + n.vx + w) % w;
           n.y = (n.y + n.vy + h) % h;
         }
+        ctx.globalAlpha = 0.35;
         ctx.fillRect(n.x - 2, n.y - 2, 4, 4);
         for (let j = i + 1; j <= nodes.length; j++) {
           const o = j === nodes.length ? mouse : nodes[j];
           const d = Math.hypot(n.x - o.x, n.y - o.y);
           if (d >= LINK) continue;
-          ctx.strokeStyle = `rgba(10,10,10,${(1 - d / LINK) * 0.25})`;
+          ctx.globalAlpha = (1 - d / LINK) * 0.25;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(o.x, o.y);
@@ -56,20 +58,30 @@ export default function Network() {
       cancelAnimationFrame(frame);
       draw();
     };
+    // El color sale del CSS del canvas, así sigue al tema.
+    const paint = () => {
+      color = getComputedStyle(canvas).color;
+      if (!still) return;
+      cancelAnimationFrame(frame);
+      draw();
+    };
     const move = (e: PointerEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
 
+    color = getComputedStyle(canvas).color;
     resize();
+    window.addEventListener("themechange", paint);
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", move);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("themechange", paint);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 h-full w-full" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 h-full w-full text-ink" />;
 }

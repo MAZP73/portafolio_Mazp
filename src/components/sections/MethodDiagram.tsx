@@ -54,7 +54,7 @@ export default function MethodDiagram({ layer, step, onHover }: MethodDiagramPro
       <div aria-hidden className="mt-6 space-y-4 sm:hidden">
         {ORBITS.map((orbit) => (
           <div key={orbit.name}>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">{orbit.name === "scrum" ? "Scrum" : "CI/CD"}</p>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-muted">{orbit.name === "scrum" ? "Scrum" : "CI/CD"}</p>
             <div className="flex flex-wrap gap-2">
               {orbit.steps.map((label, i) => (
                 <span key={label} className={`rounded-full border-2 border-ink px-3 py-1 text-xs font-bold transition-colors ${orbit.dashed ? "border-dashed" : ""} ${i === step ? "bg-ink text-paper" : "bg-paper"}`}>

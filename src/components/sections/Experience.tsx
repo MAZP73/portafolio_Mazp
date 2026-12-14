@@ -40,7 +40,7 @@ export default function Experience() {
       <div ref={track} className="areas mt-5 px-6 md:px-10">
         {AREAS.map((area, i) => (
           <article key={area.title} className="area-card group flex flex-col rounded-3xl border-2 border-ink bg-paper p-6 transition-colors duration-300 hover:bg-ink hover:text-paper">
-            <span className="font-serif text-3xl italic text-neutral-500 group-hover:text-neutral-400">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-serif text-3xl italic text-muted group-hover:text-muted-inverse">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="display mt-1 text-2xl leading-none sm:text-3xl">{area.title}</h3>
             <p className="mt-2 text-sm font-medium">{area.summary}</p>
             <ul className="mt-3 space-y-1.5 text-sm opacity-75">

@@ -55,7 +55,7 @@ export default function HeroScene() {
 
   return (
     <div ref={root} className={`scene mx-auto w-full max-w-[420px] ${boost ? "scene-boost" : ""} ${visible ? "" : "scene-paused"}`}>
-      <div className="overflow-hidden rounded-3xl border-2 border-ink bg-ink shadow-[10px_10px_0_0_#0a0a0a]">
+      <div className="overflow-hidden rounded-3xl border-2 border-ink bg-ink shadow-[10px_10px_0_0_theme(colors.ink)]">
         <div className="relative">
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label="Ilustración en pixel art de Miguel programando de noche mientras llueve">
             <defs>
@@ -97,7 +97,7 @@ export default function HeroScene() {
             Abierto a oportunidades
           </span>
         </div>
-        <div className="h-11 overflow-hidden whitespace-pre border-t border-white/10 px-4 font-mono text-xs leading-[2.75rem] text-paper" aria-hidden>
+        <div className="h-11 overflow-hidden whitespace-pre border-t border-paper/10 px-4 font-mono text-xs leading-[2.75rem] text-paper" aria-hidden>
           <span className="text-paper/40">$ </span>{code}<span className="caret">▌</span>
         </div>
       </div>
