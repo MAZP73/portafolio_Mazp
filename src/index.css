@@ -1,3 +1,180 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #737373;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .display {
+    @apply font-sans font-black uppercase;
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+  }
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+.line > span {
+  display: block;
+}
+
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.roll > span + span {
+  transform: translateY(110%);
+}
+.group:hover .roll > span {
+  transform: translateY(-110%);
+}
+.group:hover .roll > span + span {
+  transform: translateY(0);
+}
+
+.menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.7s cubic-bezier(0.8, 0, 0.1, 1), visibility 0.7s;
+}
+.menu-open {
+  clip-path: inset(0);
+  visibility: visible;
+}
+.menu-item {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 0.6s, opacity 0.6s, color 0.2s;
+}
+.menu-open .menu-item {
+  transform: none;
+  opacity: 1;
+}
+
+/* Tarjetas de experiencia: columna en móvil, fila que avanza con el scroll en escritorio */
+.areas {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.areas.is-horizontal {
+  display: flex;
+  width: max-content;
+}
+.areas.is-horizontal > .area-card {
+  width: 32rem;
+}
+
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out, box-shadow 0.25s;
+}
+.tilt:hover {
+  box-shadow: 8px 8px 0 0 #0a0a0a;
+}
+
+.modal::backdrop {
+  background: rgb(10 10 10 / 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* Escena animada */
+.hand {
+  animation: typing 0.36s steps(2, jump-none) infinite;
+}
+.hand-2 {
+  animation-delay: -0.18s;
+}
+.scene-boost .hand {
+  animation-duration: 0.16s;
+}
+.scene-boost .hand-2 {
+  animation-delay: -0.08s;
+}
+@keyframes typing {
+  from { transform: translateY(0); }
+  to { transform: translateY(5px); }
+}
+.drop {
+  animation: rain linear infinite;
+}
+@keyframes rain {
+  from { transform: translate(0, -30px); }
+  to { transform: translate(-24px, 370px); }
+}
+.lightning {
+  animation: lightning 0.7s ease-out forwards;
+}
+@keyframes lightning {
+  0%, 30% { opacity: 0.85; }
+  15%, 100% { opacity: 0; }
+}
+.glow {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { opacity: 0.35; }
+  to { opacity: 0.8; }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.bubble {
+  animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+}
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 1rem;
+}
+.scene-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Capas al centro de la órbita: el texto crece y se encoge con el diagrama */
+.orbit {
+  container-type: inline-size;
+}
+.orbit .core {
+  inset: 22.7%;
+  font-size: max(9px, 2.3cqw);
+}
+@media (max-width: 639px) {
+  .orbit .core {
+    inset: 3%;
+    font-size: 3.6cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

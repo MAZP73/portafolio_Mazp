@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# MAZP · Portafolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio de **Miguel Angel Zambrano Peña**, Ingeniero de Software en Bogotá, Colombia.
 
-Currently, two official plugins are available:
+**En línea:** [portafolio-mazp.vercel.app](https://portafolio-mazp.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Vista previa del portafolio](docs/vista-previa.webp)
 
-## React Compiler
+## Qué tiene
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Ilustración pixel art animada por capas e interactiva.
+- Habilidades en una terminal que se escribe sola.
+- Experiencia por áreas con recorrido horizontal en escritorio.
+- Diagrama animado de Clean Architecture, Scrum y CI/CD.
+- Proyectos con galería de imágenes y enlaces.
+- Formulario de contacto, WhatsApp y CV descargable.
+- Diseño responsive, página 404 y respeto por `prefers-reduced-motion`.
 
-## Expanding the ESLint configuration
+## Tecnologías
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React 19 · TypeScript · Vite 7 · Tailwind CSS 3 · GSAP (ScrollTrigger) · Lenis
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+El formulario de contacto usa [FormSubmit](https://formsubmit.co), así que el sitio no necesita back-end.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Cómo ejecutarlo
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Requiere Node.js 20.19 o superior.
+
+```bash
+npm install
+npm run dev       # servidor de desarrollo
+npm run lint      # revisión del código
+npm run build     # compila en dist/
+npm run preview   # sirve la versión compilada
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Estructura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── pages/          Páginas: inicio y 404
+├── components/
+│   ├── sections/   Secciones de la página de inicio
+│   ├── layout/     Navegación, pie, fondo y precarga
+│   └── ui/         Piezas reutilizables
+├── data/           Contenido y configuración (sin lógica de interfaz)
+├── hooks/          Lógica de React compartida
+├── services/       Comunicación con servicios externos
+├── lib/            Utilidades de animación y scroll
+└── types/          Tipos compartidos
+```
+
+### Criterios de organización
+
+Es un sitio estático, así que aplica la separación de responsabilidades sin capas que no necesita:
+
+- **El contenido no vive en los componentes.** Textos, proyectos y datos de los diagramas están en `src/data/`.
+- **Los servicios externos están aislados.** Cambiar el proveedor del formulario solo toca `src/services/contact.ts`.
+- **La lógica repetida está en hooks**, como detectar si una sección está en pantalla (`useInView`).
+- **Las dependencias van en una dirección:** páginas → componentes → hooks, servicios y datos → tipos.
+
+## Cómo editar el contenido
+
+| Qué cambiar | Dónde |
+| --- | --- |
+| Perfil, experiencia, habilidades y proyectos | `src/data/content.ts` |
+| Diagrama de arquitectura, Scrum y CI/CD | `src/data/method.ts` |
+| Zonas y animaciones de la ilustración | `src/data/scene.ts` |
+| Imágenes | `public/` |
+| Hoja de vida | `cv/cv.html` |
+
+Para actualizar el PDF de la hoja de vida, abre `cv/cv.html` en el navegador, usa **Imprimir → Guardar como PDF** y reemplaza `public/CV_Miguel_Zambrano.pdf`.
+
+## Despliegue
+
+El sitio es estático: `npm run build` genera `dist/`, incluido `404.html` para las rutas que no existen.
+
+## Contacto
+
+[GitHub](https://github.com/MAZP73) · zamiguelangel.zam@gmail.com

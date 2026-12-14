@@ -2,7 +2,16 @@
 export default {
     content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                ink: "#0a0a0a",
+                paper: "#ffffff",
+            },
+            fontFamily: {
+                sans: ['"Archivo Variable"', "system-ui", "sans-serif"],
+                serif: ['"Instrument Serif"', "Georgia", "serif"],
+            },
+        },
     },
     plugins: [],
 };
