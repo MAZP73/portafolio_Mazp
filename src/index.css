@@ -189,6 +189,26 @@ body {
   }
 }
 
+/* Cambio de tema: el nuevo se abre en círculo y el icono gira al entrar */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: reveal 0.7s ease-in-out;
+}
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150% at var(--reveal-x) var(--reveal-y)); }
+}
+.theme-icon {
+  animation: spin-in 0.5s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+@keyframes spin-in {
+  from { transform: rotate(-120deg) scale(0.3); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
